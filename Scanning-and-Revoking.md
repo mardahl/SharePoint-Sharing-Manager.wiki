@@ -73,4 +73,10 @@ Scan results are cached per tenant in `SSM-Cache/<tenant-slug>/session.json` and
 
 ## Sharing-link age (optional)
 
-Setup > tenant > **"Enable link-date lookup"** makes scans also fetch each link's Created/CreatedBy via SharePoint REST (slower; one extra call per shared item). Shown as a Created column in the findings view and in CSV exports. Useful when deciding whether an old link is safe to revoke.
+Setup > tenant > **"Enable link-date lookup"** makes scans also fetch each link's **Created** date (via CSOM `ObjectSharingInformation`; slower, one extra call per uniquely-shared item). The date appears as a `Created` column in the findings view and as `LinkCreated` in CSV exports. Useful when deciding whether an old link is safe to revoke.
+
+Notes:
+
+- Off by default per tenant; the toggle is stored in the config file per tenant.
+- Only real, created links have a date. Placeholder entries (link kinds never actually created) stay blank.
+- The sharing-link cmdlets (`Get-PnPFileSharingLink` / Graph permission) expose no creation date, which is why this goes through CSOM instead.
